@@ -134,7 +134,7 @@ public class FactionStandings {
     /**
      * The political regard adjustment for factions that are at war with the campaign faction.
      */
-    static final double POLITICAL_REGARD_ENEMY_FACTION_AT_WAR = -POLITICAL_REGARD_SAME_FACTION;
+    static final double CLIMATE_REGARD_ENEMY_FACTION_AT_WAR = -POLITICAL_REGARD_SAME_FACTION;
 
     /**
      * The political regard adjustment for factions that are rivals of the campaign faction.
@@ -530,7 +530,7 @@ public class FactionStandings {
 
             if ((isPirate && !otherFaction.isPirate()) ||
                       factionHints.isAtWarWith(campaignFaction, otherFaction, today)) {
-                politicalRegard.put(otherFactionCode, POLITICAL_REGARD_ENEMY_FACTION_AT_WAR);
+                politicalRegard.put(otherFactionCode, CLIMATE_REGARD_ENEMY_FACTION_AT_WAR);
                 continue;
             }
 
