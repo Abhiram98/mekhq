@@ -53,7 +53,7 @@ public class MRMSOption {
     private int skillMin;
     private int skillMax;
     private int bthMin;
-    private int bthMax;
+    private int targetNumberMax;
     private int dailyTimeMin;
 
     private static final int DEFAULT_BTH = 4;
@@ -72,7 +72,7 @@ public class MRMSOption {
         this.skillMin = skillMin;
         this.skillMax = skillMax;
         this.bthMin = bthMin;
-        this.bthMax = bthMax;
+        this.targetNumberMax = bthMax;
         this.dailyTimeMin = dailyTimeMin;
     }
     // endregion Constructors
@@ -119,11 +119,11 @@ public class MRMSOption {
     }
 
     public int getBthMax() {
-        return bthMax;
+        return targetNumberMax;
     }
 
     public void setBthMax(int bthMax) {
-        this.bthMax = bthMax;
+        this.targetNumberMax = bthMax;
     }
 
     public int getDailyTimeMin() {
