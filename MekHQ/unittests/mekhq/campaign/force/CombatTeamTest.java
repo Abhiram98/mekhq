@@ -44,13 +44,13 @@ public class CombatTeamTest {
     @Test
     public void testGetStandardForceSize_InnerSphere_LanceDepth() {
         // Setup
-        Faction mockFaction = mock(Faction.class);
-        when(mockFaction.isClan()).thenReturn(false);
-        when(mockFaction.isMarianHegemony()).thenReturn(false);
-        when(mockFaction.isComStarOrWoB()).thenReturn(false);
+        Faction faction = mock(Faction.class);
+        when(faction.isClan()).thenReturn(false);
+        when(faction.isMarianHegemony()).thenReturn(false);
+        when(faction.isComStarOrWoB()).thenReturn(false);
 
         // Act
-        int result = CombatTeam.getStandardForceSize(mockFaction, LANCE.getDepth());
+        int result = CombatTeam.getStandardForceSize(faction, LANCE.getDepth());
 
         // Assert
         assertEquals(CombatTeam.LANCE_SIZE, result);
