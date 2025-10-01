@@ -27,7 +27,7 @@
  */
 package mekhq.gui.dialog.nagDialogs.nagLogic;
 
-public class AdminStrainNagLogic {
+public class HRStrainNagLogic {
     /**
      * Checks whether a campaign is experiencing administrative strain.
      *
