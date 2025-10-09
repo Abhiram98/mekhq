@@ -34,7 +34,6 @@
 package mekhq.campaign.mission;
 
 import static java.lang.Math.ceil;
-import static java.lang.Math.floor;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.lang.Math.round;
@@ -70,7 +69,6 @@ import static mekhq.campaign.rating.IUnitRating.DRAGOON_F;
 import static mekhq.campaign.stratcon.StratconContractDefinition.getContractDefinition;
 import static mekhq.campaign.universe.Factions.getFactionLogo;
 import static mekhq.campaign.universe.factionStanding.BatchallFactions.BATCHALL_FACTIONS;
-import static mekhq.utilities.EntityUtilities.getEntityFromUnitId;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -188,7 +186,7 @@ public class AtBContract extends Contract {
     protected int extensionLength;
 
     protected int requiredCombatTeams;
-    protected int requiredUnitsInCombatTeams;
+    protected int requiredCombatElements;
     protected AtBMoraleLevel moraleLevel;
     protected LocalDate routEnd;
     protected int partsAvailabilityLevel;
@@ -845,19 +843,19 @@ public class AtBContract extends Contract {
                     }
                 } else {
                     campaign.addReport("Bonus: Ronin");
-                    new RoninOffer(campaign, stratconCampaignState, requiredUnitsInCombatTeams);
+                    new RoninOffer(campaign, stratconCampaignState, requiredCombatElements);
                 }
                 yield false;
             }
             case 2 -> {
                 campaign.addReport("Bonus: Ronin");
-                new RoninOffer(campaign, stratconCampaignState, requiredUnitsInCombatTeams);
+                new RoninOffer(campaign, stratconCampaignState, requiredCombatElements);
                 yield false;
             }
             case 3 -> { // Resupply
                 if (campaignOptions.isUseAtB() && !campaignOptions.isUseStratCon()) {
                     campaign.addReport("Bonus: Ronin");
-                    new RoninOffer(campaign, stratconCampaignState, requiredUnitsInCombatTeams);
+                    new RoninOffer(campaign, stratconCampaignState, requiredCombatElements);
                     yield false;
                 } else {
                     if (isPostScenario) {
@@ -870,15 +868,15 @@ public class AtBContract extends Contract {
                 }
             }
             case 4 -> {
-                new MercenaryAuction(campaign, requiredUnitsInCombatTeams, stratconCampaignState, TANK);
+                new MercenaryAuction(campaign, requiredCombatElements, stratconCampaignState, TANK);
                 yield false;
             }
             case 5 -> {
-                new MercenaryAuction(campaign, requiredUnitsInCombatTeams, stratconCampaignState, AEROSPACEFIGHTER);
+                new MercenaryAuction(campaign, requiredCombatElements, stratconCampaignState, AEROSPACEFIGHTER);
                 yield false;
             }
             case 6 -> {
-                new MercenaryAuction(campaign, requiredUnitsInCombatTeams, stratconCampaignState, MEK);
+                new MercenaryAuction(campaign, requiredCombatElements, stratconCampaignState, MEK);
                 yield false;
             }
             default -> throw new IllegalStateException(
@@ -1294,7 +1292,7 @@ public class AtBContract extends Contract {
                 } else if (item.getNodeName().equalsIgnoreCase("requiredCombatTeams")) {
                     requiredCombatTeams = Integer.parseInt(item.getTextContent());
                 } else if (item.getNodeName().equalsIgnoreCase("requiredUnitsInCombatTeams")) {
-                    requiredUnitsInCombatTeams = Integer.parseInt(item.getTextContent());
+                    requiredCombatElements = Integer.parseInt(item.getTextContent());
                 } else if (item.getNodeName().equalsIgnoreCase("moraleLevel")) {
                     setMoraleLevel(AtBMoraleLevel.parseFromString(item.getTextContent().trim()));
                 } else if (item.getNodeName().equalsIgnoreCase("routEnd")) {
@@ -1585,11 +1583,11 @@ public class AtBContract extends Contract {
     }
 
     public int getRequiredUnitsInCombatTeams() {
-        return requiredUnitsInCombatTeams;
+        return requiredCombatElements;
     }
 
-    public void setRequiredUnitsInCombatTeams(int required) {
-        requiredUnitsInCombatTeams = required;
+    public void setRequiredCombatElements(int required) {
+        requiredCombatElements = required;
     }
 
     public int getPartsAvailabilityLevel() {
@@ -1750,7 +1748,7 @@ public class AtBContract extends Contract {
         }
 
         setRequiredCombatTeams(ContractUtilities.calculateBaseNumberOfRequiredLances(campaign));
-        setRequiredUnitsInCombatTeams(ContractUtilities.calculateBaseNumberOfUnitsRequiredInCombatTeams(campaign));
+        setRequiredCombatElements(ContractUtilities.calculateBaseNumberOfUnitsRequiredInCombatTeams(campaign));
 
         setPartsAvailabilityLevel(getContractType().calculatePartsAvailabilityLevel());
 

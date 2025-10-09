@@ -269,7 +269,7 @@ public abstract class AbstractContractMarket {
      *
      * @return the calculated number of required units in combat teams, ensuring it meets game rules and constraints
      */
-    public int calculateRequiredUnitsInCombatTeams(Campaign campaign, AtBContract contract, boolean bypassVariance) {
+    public int calculateRequiredCombatElements(Campaign campaign, AtBContract contract, boolean bypassVariance) {
         // Return 1 combat team if the contract is a subcontract
         if (contract.isSubcontract()) {
             return 1;

@@ -154,7 +154,7 @@ public class ContractMarketMethodTest {
             // Arrange
 
             // Act
-            int teams = contractMarket.calculateRequiredUnitsInCombatTeams(mockCampaign, mockAtBContract, true);
+            int teams = contractMarket.calculateRequiredCombatElements(mockCampaign, mockAtBContract, true);
 
             // Assert
             assertEquals(1, teams);
@@ -173,7 +173,7 @@ public class ContractMarketMethodTest {
                 contractUtilities.when(() -> ContractUtilities.calculateBaseNumberOfRequiredLances(mockCampaign))
                       .thenReturn(COMBAT_TEAMS);
                 // Act
-                teams = contractMarket.calculateRequiredUnitsInCombatTeams(mockCampaign, mockAtBContract, true);
+                teams = contractMarket.calculateRequiredCombatElements(mockCampaign, mockAtBContract, true);
             }
             // Assert
             assertEquals(24,
@@ -187,7 +187,7 @@ public class ContractMarketMethodTest {
             final int COMBAT_TEAMS = 1;
             final int UNITS_IN_COMBAT_TEAMS = 0;
 
-            testRequiredUnitsInCombatTeamsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
+            testRequiredCombatElementsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
         }
 
         @ParameterizedTest
@@ -196,7 +196,7 @@ public class ContractMarketMethodTest {
             final int COMBAT_TEAMS = 1;
             final int UNITS_IN_COMBAT_TEAMS = 1;
 
-            testRequiredUnitsInCombatTeamsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
+            testRequiredCombatElementsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
         }
 
         @ParameterizedTest
@@ -205,7 +205,7 @@ public class ContractMarketMethodTest {
             final int COMBAT_TEAMS = 1;
             final int UNITS_IN_COMBAT_TEAMS = 2;
 
-            testRequiredUnitsInCombatTeamsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
+            testRequiredCombatElementsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
         }
 
         @ParameterizedTest
@@ -214,7 +214,7 @@ public class ContractMarketMethodTest {
             final int COMBAT_TEAMS = 1;
             final int UNITS_IN_COMBAT_TEAMS = 4 * COMBAT_TEAMS;
 
-            testRequiredUnitsInCombatTeamsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
+            testRequiredCombatElementsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
         }
 
         @ParameterizedTest
@@ -223,7 +223,7 @@ public class ContractMarketMethodTest {
             final int COMBAT_TEAMS = 3;
             final int UNITS_IN_COMBAT_TEAMS = 4 * COMBAT_TEAMS;
 
-            testRequiredUnitsInCombatTeamsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
+            testRequiredCombatElementsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
         }
 
         @ParameterizedTest
@@ -232,10 +232,10 @@ public class ContractMarketMethodTest {
             final int COMBAT_TEAMS = 9;
             final int UNITS_IN_COMBAT_TEAMS = 4 * COMBAT_TEAMS;
 
-            testRequiredUnitsInCombatTeamsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
+            testRequiredCombatElementsWithVariance(contractMarket, UNITS_IN_COMBAT_TEAMS, COMBAT_TEAMS);
         }
 
-        private void testRequiredUnitsInCombatTeamsWithVariance(AbstractContractMarket contractMarket,
+        private void testRequiredCombatElementsWithVariance(AbstractContractMarket contractMarket,
               int UNITS_IN_COMBAT_TEAMS, int COMBAT_TEAMS) {
             ArrayList<Integer> requiredUnitInCombatTeams = new ArrayList<>();
             // Arrange
@@ -252,7 +252,7 @@ public class ContractMarketMethodTest {
                         compute.when(() -> Compute.d6(anyInt())).thenReturn(varianceRoll);
 
                         // Act (this is the method we are testing!)
-                        requiredUnitInCombatTeams.add(contractMarket.calculateRequiredUnitsInCombatTeams(mockCampaign,
+                        requiredUnitInCombatTeams.add(contractMarket.calculateRequiredCombatElements(mockCampaign,
                               mockAtBContract,
                               false));
                     }
