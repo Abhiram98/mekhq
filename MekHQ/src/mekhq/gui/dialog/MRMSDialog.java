@@ -556,12 +556,12 @@ public class MRMSDialog extends JDialog {
         gridBagConstraints.gridx = gridRowIdx++;
         pnlItems.add(minBTHLabel, gridBagConstraints);
 
-        JLabel maxBTHLabel = new JLabel(resources.getString("maxBTHLabel.text"));
-        maxBTHLabel.setToolTipText(wordWrap(resources.getString("maxBTHLabel.toolTipText")));
-        maxBTHLabel.setName("maxBTHLabel");
-        maxBTHLabel.setFont(boldFont);
+        JLabel maxTargetNumberLabel = new JLabel(resources.getString("maxBTHLabel.text"));
+        maxTargetNumberLabel.setToolTipText(wordWrap(resources.getString("maxBTHLabel.toolTipText")));
+        maxTargetNumberLabel.setName("maxBTHLabel");
+        maxTargetNumberLabel.setFont(boldFont);
         gridBagConstraints.gridx = gridRowIdx++;
-        pnlItems.add(maxBTHLabel, gridBagConstraints);
+        pnlItems.add(maxTargetNumberLabel, gridBagConstraints);
 
         JLabel minDailyTimeLabel = new JLabel(resources.getString("minDailyTimeLabel.text"));
         minDailyTimeLabel.setToolTipText(wordWrap(resources.getString("minDailyTimeLabel.toolTipText")));
