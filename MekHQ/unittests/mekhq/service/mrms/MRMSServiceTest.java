@@ -171,13 +171,13 @@ public class MRMSServiceTest {
     public void testMRMS() {
         int skillMin = SkillLevel.ULTRA_GREEN.getExperienceLevel();
         int skillMax = SkillLevel.HEROIC.getExperienceLevel();
-        int bthMin = 6;
+        int targetNumberPreferredMin = 6;
         int bthMax = 6;
         int dailyTimeMin = 0;
 
         Unit unit = new Unit(createEntity("UrbanMech UM-R69"), mockCampaign);
 
-        addMRMSOption(PartRepairType.ARMOUR, skillMin, skillMax, bthMin, bthMax, dailyTimeMin);
+        addMRMSOption(PartRepairType.ARMOUR, skillMin, skillMax, targetNumberPreferredMin, bthMax, dailyTimeMin);
 
         when(mockCampaignOptions.isMRMSUseRepair()).thenReturn(true);
 
@@ -213,7 +213,7 @@ public class MRMSServiceTest {
         Unit unit;
 
         // Values not tested in this test:
-        static final int bthMin = 6;
+        static final int targetNumberPreferredMin = 6;
         static final int bthMax = 6;
         static final int dailyTimeMin = 0;
 
@@ -271,7 +271,7 @@ public class MRMSServiceTest {
         }
 
         private void arrangeTestMRMSUnits(int skillMin, int skillMax) {
-            addMRMSOption(PartRepairType.ARMOUR, skillMin, skillMax, bthMin, bthMax, dailyTimeMin);
+            addMRMSOption(PartRepairType.ARMOUR, skillMin, skillMax, targetNumberPreferredMin, bthMax, dailyTimeMin);
             configuredOptions = new MRMSConfiguredOptions(mockCampaign);
 
             addMockTech(SkillType.S_TECH_MEK, SkillLevel.VETERAN);
