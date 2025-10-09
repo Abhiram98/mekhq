@@ -124,22 +124,22 @@ public class FactionStandings {
     /**
      * The political regard adjustment for the campaign's faction
      */
-    static final double POLITICAL_REGARD_SAME_FACTION = DEFAULT_REGARD_DEGRADATION * 50;
+    static final double CLIMATE_REGARD_SAME_FACTION = DEFAULT_REGARD_DEGRADATION * 50;
 
     /**
      * The political regard adjustment for factions that are allies of the campaign faction.
      */
-    static final double POLITICAL_REGARD_ALLIED_FACTION = DEFAULT_REGARD_DEGRADATION * 25;
+    static final double CLIMATE_REGARD_ALLIED_FACTION = DEFAULT_REGARD_DEGRADATION * 25;
 
     /**
      * The political regard adjustment for factions that are at war with the campaign faction.
      */
-    static final double POLITICAL_REGARD_ENEMY_FACTION_AT_WAR = -POLITICAL_REGARD_SAME_FACTION;
+    static final double CLIMATE_REGARD_ENEMY_FACTION_AT_WAR = -CLIMATE_REGARD_SAME_FACTION;
 
     /**
      * The political regard adjustment for factions that are rivals of the campaign faction.
      */
-    static final double POLITICAL_REGARD_ENEMY_FACTION_RIVAL = -POLITICAL_REGARD_ALLIED_FACTION;
+    static final double CLIMATE_REGARD_ENEMY_FACTION_RIVAL = -CLIMATE_REGARD_ALLIED_FACTION;
 
     /**
      * Regard increase for successfully completing a contract for the employer.
@@ -229,7 +229,7 @@ public class FactionStandings {
      * <p><b>Key:</b></p> A {@link String} representing the shortname of the faction (aka Faction Code).
      * <p><b>Value:</b></p> A {@link Double} representing the campaign's Regard with that faction.
      */
-    private Map<String, Double> politicalRegard = new HashMap<>();
+    private Map<String, Double> climateRegard = new HashMap<>();
 
     /**
      * Constructs an empty standings map. No initial relationships or regard values are set.
@@ -239,7 +239,7 @@ public class FactionStandings {
      *
      * <p>If we're starting a new campaign, we should follow up object construction with a call to
      * {@link #initializeStartingRegardValues(Faction, LocalDate)} and
-     * {@link #updatePoliticalRegard(Faction, LocalDate)}</p>
+     * {@link #updateClimateRegard(Faction, LocalDate)}</p>
      *
      * @author Illiani
      * @since 0.50.07
@@ -396,13 +396,13 @@ public class FactionStandings {
      *
      * <p>Existing contents are discarded. After this call, only the entries in the given map remain.</p>
      *
-     * @param politicalRegard the new map of faction codes to regard values
+     * @param climateRegard the new map of faction codes to regard values
      *
      * @author Illiani
      * @since 0.50.07
      */
-    public void setPoliticalRegard(Map<String, Double> politicalRegard) {
-        this.politicalRegard = politicalRegard;
+    public void setPoliticalRegard(Map<String, Double> climateRegard) {
+        this.climateRegard = climateRegard;
     }
 
     /**
@@ -425,8 +425,8 @@ public class FactionStandings {
      * @author Illiani
      * @since 0.50.07
      */
-    public Map<String, Double> getAllPoliticalRegard() {
-        return politicalRegard;
+    public Map<String, Double> getAllClimateRegard() {
+        return climateRegard;
     }
 
     /**
@@ -444,7 +444,7 @@ public class FactionStandings {
         double regard = factionRegard.getOrDefault(factionCode, DEFAULT_REGARD);
 
         if (includeCurrentClimate) {
-            regard += politicalRegard.getOrDefault(factionCode, DEFAULT_REGARD);
+            regard += climateRegard.getOrDefault(factionCode, DEFAULT_REGARD);
         }
 
         return clamp(regard, MINIMUM_REGARD, MAXIMUM_REGARD);
@@ -501,7 +501,7 @@ public class FactionStandings {
         return getRegardChangedReport(delta, gameYear, factionCode, newRegard, originalRegard);
     }
 
-    public String updatePoliticalRegard(final Faction campaignFaction, final LocalDate today) {
+    public String updateClimateRegard(final Faction campaignFaction, final LocalDate today) {
         Collection<Faction> allFactions = Factions.getInstance().getFactions();
         FactionHints factionHints = FactionHints.defaultFactionHints();
         boolean isPirate = campaignFaction.isPirate();
@@ -518,28 +518,28 @@ public class FactionStandings {
             }
 
             if (otherFaction.equals(campaignFaction)) {
-                politicalRegard.put(otherFactionCode, POLITICAL_REGARD_SAME_FACTION);
+                climateRegard.put(otherFactionCode, CLIMATE_REGARD_SAME_FACTION);
                 continue;
             }
 
             if ((isPirate && otherFaction.isPirate()) ||
                       factionHints.isAlliedWith(campaignFaction, otherFaction, today)) {
-                politicalRegard.put(otherFactionCode, POLITICAL_REGARD_ALLIED_FACTION);
+                climateRegard.put(otherFactionCode, CLIMATE_REGARD_ALLIED_FACTION);
                 continue;
             }
 
             if ((isPirate && !otherFaction.isPirate()) ||
                       factionHints.isAtWarWith(campaignFaction, otherFaction, today)) {
-                politicalRegard.put(otherFactionCode, POLITICAL_REGARD_ENEMY_FACTION_AT_WAR);
+                climateRegard.put(otherFactionCode, CLIMATE_REGARD_ENEMY_FACTION_AT_WAR);
                 continue;
             }
 
             if (factionHints.isRivalOf(campaignFaction, otherFaction, today)) {
-                politicalRegard.put(otherFactionCode, POLITICAL_REGARD_ENEMY_FACTION_RIVAL);
+                climateRegard.put(otherFactionCode, CLIMATE_REGARD_ENEMY_FACTION_RIVAL);
                 continue;
             }
 
-            politicalRegard.remove(otherFactionCode);
+            climateRegard.remove(otherFactionCode);
         }
 
         StringBuilder report = new StringBuilder();
@@ -547,18 +547,18 @@ public class FactionStandings {
         double climateRegard;
         String reportFormat = "<br>- %s: <span color='%s'><b>%s</b>" + CLOSING_SPAN_TAG;
 
-        List<String> sortedFactionCodes = new ArrayList<>(politicalRegard.keySet());
+        List<String> sortedFactionCodes = new ArrayList<>(this.climateRegard.keySet());
         Collections.sort(sortedFactionCodes);
         for (String factionCode : sortedFactionCodes) {
             Faction faction = Factions.getInstance().getFaction(factionCode);
             if (faction == null) {
                 LOGGER.warn("Faction {} is missing from the Factions collection. Skipping.",
-                      politicalRegard.get(factionCode));
+                      this.climateRegard.get(factionCode));
                 continue;
             }
 
             factionName = faction.getFullName(today.getYear());
-            climateRegard = politicalRegard.get(factionCode);
+            climateRegard = this.climateRegard.get(factionCode);
             String color = climateRegard >= 0 ? getPositiveColor() : getNegativeColor();
 
             report.append(String.format(reportFormat, factionName, color, climateRegard));
@@ -1027,8 +1027,8 @@ public class FactionStandings {
         MHQXMLUtility.writeSimpleXMLCloseTag(writer, --indent, "factionRegard");
 
         MHQXMLUtility.writeSimpleXMLOpenTag(writer, indent++, "politicalRegard");
-        for (String factionCode : politicalRegard.keySet()) {
-            MHQXMLUtility.writeSimpleXMLTag(writer, indent, factionCode, politicalRegard.get(factionCode).toString());
+        for (String factionCode : climateRegard.keySet()) {
+            MHQXMLUtility.writeSimpleXMLTag(writer, indent, factionCode, climateRegard.get(factionCode).toString());
         }
         MHQXMLUtility.writeSimpleXMLCloseTag(writer, --indent, "politicalRegard");
     }
