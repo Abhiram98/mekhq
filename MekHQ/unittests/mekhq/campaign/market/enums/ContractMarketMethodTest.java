@@ -154,7 +154,7 @@ public class ContractMarketMethodTest {
             // Arrange
 
             // Act
-            int teams = contractMarket.calculateRequiredUnitsInCombatTeams(mockCampaign, mockAtBContract, true);
+            int teams = contractMarket.calculateRequiredCombatElements(mockCampaign, mockAtBContract, true);
 
             // Assert
             assertEquals(1, teams);
@@ -173,7 +173,7 @@ public class ContractMarketMethodTest {
                 contractUtilities.when(() -> ContractUtilities.calculateBaseNumberOfRequiredLances(mockCampaign))
                       .thenReturn(COMBAT_TEAMS);
                 // Act
-                teams = contractMarket.calculateRequiredUnitsInCombatTeams(mockCampaign, mockAtBContract, true);
+                teams = contractMarket.calculateRequiredCombatElements(mockCampaign, mockAtBContract, true);
             }
             // Assert
             assertEquals(24,
@@ -252,7 +252,7 @@ public class ContractMarketMethodTest {
                         compute.when(() -> Compute.d6(anyInt())).thenReturn(varianceRoll);
 
                         // Act (this is the method we are testing!)
-                        requiredUnitInCombatTeams.add(contractMarket.calculateRequiredUnitsInCombatTeams(mockCampaign,
+                        requiredUnitInCombatTeams.add(contractMarket.calculateRequiredCombatElements(mockCampaign,
                               mockAtBContract,
                               false));
                     }

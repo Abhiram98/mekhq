@@ -571,7 +571,7 @@ public class NewAtBContractDialog extends NewContractDialog {
 
         AbstractContractMarket contractMarket = campaign.getContractMarket();
         if (contractMarket != null) {
-            contract.setRequiredCombatElements(contractMarket.calculateRequiredUnitsInCombatTeams(campaign,
+            contract.setRequiredCombatElements(contractMarket.calculateRequiredCombatElements(campaign,
                   contract,
                   false));
         } else {
