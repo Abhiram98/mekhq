@@ -1302,7 +1302,7 @@ public class MRMSService {
         private IPartWork partWork;
         private STATUS status;
         private int maxTechSkill;
-        private int configuredBTHMin;
+        private int configuredTargetNumberPreferred;
 
         public MRMSPartAction(IPartWork partWork) {
             this.partWork = partWork;
@@ -1355,11 +1355,11 @@ public class MRMSService {
         }
 
         public int getConfiguredBTHMin() {
-            return configuredBTHMin;
+            return configuredTargetNumberPreferred;
         }
 
         public void setConfiguredBTHMin(int configuredBTHMin) {
-            this.configuredBTHMin = configuredBTHMin;
+            this.configuredTargetNumberPreferred = configuredBTHMin;
         }
 
         public static MRMSPartAction createRepaired(IPartWork partWork) {
