@@ -549,12 +549,12 @@ public class MRMSDialog extends JDialog {
         gridBagConstraints.gridx = gridRowIdx++;
         pnlItems.add(maxSkillLabel, gridBagConstraints);
 
-        JLabel minBTHLabel = new JLabel(resources.getString("minBTHLabel.text"));
-        minBTHLabel.setToolTipText(wordWrap(resources.getString("minBTHLabel.toolTipText")));
-        minBTHLabel.setName("minBTHLabel");
-        minBTHLabel.setFont(boldFont);
+        JLabel minTargetNumberPreferredLabel = new JLabel(resources.getString("minBTHLabel.text"));
+        minTargetNumberPreferredLabel.setToolTipText(wordWrap(resources.getString("minBTHLabel.toolTipText")));
+        minTargetNumberPreferredLabel.setName("minBTHLabel");
+        minTargetNumberPreferredLabel.setFont(boldFont);
         gridBagConstraints.gridx = gridRowIdx++;
-        pnlItems.add(minBTHLabel, gridBagConstraints);
+        pnlItems.add(minTargetNumberPreferredLabel, gridBagConstraints);
 
         JLabel maxBTHLabel = new JLabel(resources.getString("maxBTHLabel.text"));
         maxBTHLabel.setToolTipText(wordWrap(resources.getString("maxBTHLabel.toolTipText")));
