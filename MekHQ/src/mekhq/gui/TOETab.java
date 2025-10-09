@@ -119,12 +119,12 @@ public final class TOETab extends CampaignGuiTab {
                 ImmersiveDialogCore.handleImmersiveHyperlinkClick(null, getCampaign(), evt.getDescription());
             }
         });
-        JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        southPanel.add(keyPane);
+        JPanel pnlTutorial = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        pnlTutorial.add(keyPane);
 
         JPanel leftPanel = new JPanel(new BorderLayout());
         leftPanel.add(new JScrollPane(orgTree), BorderLayout.CENTER);
-        leftPanel.add(southPanel, BorderLayout.SOUTH);
+        leftPanel.add(pnlTutorial, BorderLayout.SOUTH);
 
         panForceView = new JPanel();
         panForceView.getAccessibleContext().setAccessibleName("Selected Force Viewer");
