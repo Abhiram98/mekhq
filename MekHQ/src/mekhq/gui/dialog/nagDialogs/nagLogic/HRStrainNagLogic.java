@@ -27,7 +27,7 @@
  */
 package mekhq.gui.dialog.nagDialogs.nagLogic;
 
-public class AdminStrainNagLogic {
+public class HRStrainNagLogic {
     /**
      * Checks whether a campaign is experiencing administrative strain.
      *
@@ -35,13 +35,13 @@ public class AdminStrainNagLogic {
      * This method serves as a simple utility check to determine if administrative strain
      * exists in the campaign based on the provided strain level.</p>
      *
-     * @param adminStrain The administrative strain level of the campaign. A value greater than 0
+     * @param hrStrain The administrative strain level of the campaign. A value greater than 0
      *                    indicates the presence of administrative strain.
      *
      * @return {@code true} if administrative strain is present (i.e., {@code adminStrain > 0}).
      *         {@code false} otherwise.
      */
-    public static boolean hasAdminStrain(int adminStrain) {
-        return adminStrain > 0;
+    public static boolean hasAdminStrain(int hrStrain) {
+        return hrStrain > 0;
     }
 }
