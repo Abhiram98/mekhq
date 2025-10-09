@@ -58,7 +58,7 @@ import mekhq.gui.utilities.JScrollPaneWithSpeed;
 /**
  * @author Taharqa
  */
-public class EditSkillPerquisiteDialog extends JDialog {
+public class EditSkillPreRequisiteDialog extends JDialog {
     private static final MMLogger logger = MMLogger.create(EditSkillPerquisiteDialog.class);
 
     private SkillPerquisite prereq;
