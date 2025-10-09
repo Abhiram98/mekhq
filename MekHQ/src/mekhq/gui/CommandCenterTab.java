@@ -246,12 +246,12 @@ public final class CommandCenterTab extends CampaignGuiTab {
             }
         });
 
-        JPanel southPanel = new JPanel(new BorderLayout());
-        southPanel.add(infoPane, BorderLayout.CENTER);
+        JPanel pnlTutorial = new JPanel(new BorderLayout());
+        pnlTutorial.add(infoPane, BorderLayout.CENTER);
 
         setLayout(new BorderLayout());
         add(panCommand, BorderLayout.CENTER);
-        add(southPanel, BorderLayout.SOUTH);
+        add(pnlTutorial, BorderLayout.SOUTH);
     }
 
     private void initInfoPanel() {
