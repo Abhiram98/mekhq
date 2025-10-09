@@ -34,7 +34,6 @@
 package mekhq.campaign.mission;
 
 import static java.lang.Math.ceil;
-import static java.lang.Math.floor;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.lang.Math.round;
@@ -70,7 +69,6 @@ import static mekhq.campaign.rating.IUnitRating.DRAGOON_F;
 import static mekhq.campaign.stratcon.StratconContractDefinition.getContractDefinition;
 import static mekhq.campaign.universe.Factions.getFactionLogo;
 import static mekhq.campaign.universe.factionStanding.BatchallFactions.BATCHALL_FACTIONS;
-import static mekhq.utilities.EntityUtilities.getEntityFromUnitId;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -1588,7 +1586,7 @@ public class AtBContract extends Contract {
         return requiredCombatElements;
     }
 
-    public void setRequiredUnitsInCombatTeams(int required) {
+    public void setRequiredCombatElements(int required) {
         requiredCombatElements = required;
     }
 
@@ -1750,7 +1748,7 @@ public class AtBContract extends Contract {
         }
 
         setRequiredCombatTeams(ContractUtilities.calculateBaseNumberOfRequiredLances(campaign));
-        setRequiredUnitsInCombatTeams(ContractUtilities.calculateBaseNumberOfUnitsRequiredInCombatTeams(campaign));
+        setRequiredCombatElements(ContractUtilities.calculateBaseNumberOfUnitsRequiredInCombatTeams(campaign));
 
         setPartsAvailabilityLevel(getContractType().calculatePartsAvailabilityLevel());
 
