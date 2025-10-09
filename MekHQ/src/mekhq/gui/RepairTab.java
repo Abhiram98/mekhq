@@ -487,11 +487,11 @@ public final class RepairTab extends CampaignGuiTab implements ITechWorkPanel {
             }
         });
 
-        JPanel southPanel = new JPanel(new BorderLayout());
-        southPanel.add(infoPanelEditorPane, BorderLayout.CENTER);
+        JPanel pnlTutorial = new JPanel(new BorderLayout());
+        pnlTutorial.add(infoPanelEditorPane, BorderLayout.CENTER);
 
         add(centerPanel, BorderLayout.CENTER);
-        add(southPanel, BorderLayout.SOUTH);
+        add(pnlTutorial, BorderLayout.SOUTH);
 
         filterTechs();
     }
