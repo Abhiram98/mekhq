@@ -1367,10 +1367,10 @@ public class MRMSService {
         }
 
         public static MRMSPartAction createMaxSkillReached(final IPartWork partWork, final int maxSkill,
-              final int bthMin) {
+              final int targetNumberPreferredMin) {
             final MRMSPartAction mrmsPartAction = new MRMSPartAction(partWork, STATUS.MAX_SKILL_REACHED);
             mrmsPartAction.setMaxTechSkill(maxSkill);
-            mrmsPartAction.setConfiguredBTHMin(bthMin);
+            mrmsPartAction.setConfiguredBTHMin(targetNumberPreferredMin);
             return mrmsPartAction;
         }
 
