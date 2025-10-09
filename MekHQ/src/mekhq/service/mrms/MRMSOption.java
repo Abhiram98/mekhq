@@ -52,7 +52,7 @@ public class MRMSOption {
     private boolean active;
     private int skillMin;
     private int skillMax;
-    private int bthMin;
+    private int targetNumberPreferredMin;
     private int bthMax;
     private int dailyTimeMin;
 
@@ -71,7 +71,7 @@ public class MRMSOption {
         this.active = active;
         this.skillMin = skillMin;
         this.skillMax = skillMax;
-        this.bthMin = bthMin;
+        this.targetNumberPreferredMin = bthMin;
         this.bthMax = bthMax;
         this.dailyTimeMin = dailyTimeMin;
     }
@@ -111,11 +111,11 @@ public class MRMSOption {
     }
 
     public int getBthMin() {
-        return bthMin;
+        return targetNumberPreferredMin;
     }
 
     public void setBthMin(int bthMin) {
-        this.bthMin = bthMin;
+        this.targetNumberPreferredMin = bthMin;
     }
 
     public int getBthMax() {
