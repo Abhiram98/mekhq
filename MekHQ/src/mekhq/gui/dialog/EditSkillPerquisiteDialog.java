@@ -58,7 +58,7 @@ import mekhq.gui.utilities.JScrollPaneWithSpeed;
 /**
  * @author Taharqa
  */
-public class EditSkillPerquisiteDialog extends JDialog {
+public class EditSkillPreRequisiteDialog extends JDialog {
     private static final MMLogger logger = MMLogger.create(EditSkillPerquisiteDialog.class);
 
     private SkillPerquisite prereq;
@@ -70,7 +70,7 @@ public class EditSkillPerquisiteDialog extends JDialog {
     private final Hashtable<String, JComboBox<SkillLevel>> skillLevels = new Hashtable<>();
     private final Hashtable<String, JCheckBox> skillChks = new Hashtable<>();
 
-    public EditSkillPerquisiteDialog(final JFrame frame, final SkillPerquisite pre) {
+    public EditSkillPreRequisiteDialog(final JFrame frame, final SkillPerquisite pre) {
         super(frame, true);
         cancelled = false;
         prereq = pre;
