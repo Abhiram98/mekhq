@@ -364,12 +364,12 @@ public final class BriefingTab extends CampaignGuiTab {
                 ImmersiveDialogCore.handleImmersiveHyperlinkClick(null, getCampaign(), evt.getDescription());
             }
         });
-        JPanel southPanel = new JPanel(new BorderLayout());
-        southPanel.add(infoPane, BorderLayout.CENTER);
+        JPanel pnlTutorial = new JPanel(new BorderLayout());
+        pnlTutorial.add(infoPane, BorderLayout.CENTER);
 
         setLayout(new BorderLayout());
         add(splitBrief, BorderLayout.CENTER);
-        add(southPanel, BorderLayout.SOUTH);
+        add(pnlTutorial, BorderLayout.SOUTH);
     }
 
     private void addMission() {

@@ -371,12 +371,12 @@ public final class WarehouseTab extends CampaignGuiTab implements ITechWorkPanel
             }
         });
 
-        JPanel southPanel = new JPanel(new BorderLayout());
-        southPanel.add(infoPanelEditorPane, BorderLayout.CENTER);
+        JPanel pnlTutorial = new JPanel(new BorderLayout());
+        pnlTutorial.add(infoPanelEditorPane, BorderLayout.CENTER);
 
         setLayout(new BorderLayout());
         add(splitWarehouse, BorderLayout.CENTER);
-        add(southPanel, BorderLayout.SOUTH);
+        add(pnlTutorial, BorderLayout.SOUTH);
     }
 
     /**

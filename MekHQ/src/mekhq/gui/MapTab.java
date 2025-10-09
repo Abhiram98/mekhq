@@ -183,10 +183,10 @@ public final class MapTab extends CampaignGuiTab implements ActionListener {
             }
         });
 
-        JPanel southPanel = new JPanel(new BorderLayout());
-        southPanel.add(infoPane, BorderLayout.CENTER);
+        JPanel pnlTutorial = new JPanel(new BorderLayout());
+        pnlTutorial.add(infoPane, BorderLayout.CENTER);
 
-        panMapView.add(southPanel, BorderLayout.SOUTH);
+        panMapView.add(pnlTutorial, BorderLayout.SOUTH);
 
         mapView = new JViewport();
         mapView.setMinimumSize(new Dimension(600, 600));
